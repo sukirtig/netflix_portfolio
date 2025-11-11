@@ -87,13 +87,6 @@ const Projects: React.FC = () => {
             <div className="project-details">
               <h3>{project.title}</h3>
               <p>{project.description}</p>
-              <div className="tech-used">
-                {project.techUsed.split(', ').map((tech, i) => (
-                  <span key={i} className="tech-badge">
-                    {techIcons[tech] || "🔧"} {tech}
-                  </span>
-                ))}
-              </div>
             </div>
           </div>
         ))}

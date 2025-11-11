@@ -5,21 +5,25 @@ import { ProfileBanner } from '../types';
 const GET_PROFILE_BANNER = `
  {
   profilebanner {
-    backgroundImage {
-      url
-    }
     headline
-    resumeLink {
+    resumelink {
       url
     }
-    linkedinLink
-    profileSummary
+    linkedinlink
+    profilesummary
   }
 }
 `;
 
 export async function getProfileBanner(): Promise<ProfileBanner> {
-  const data = await datoCMSClient.request<{ profilebanner: ProfileBanner }>(GET_PROFILE_BANNER);
+  const data = await datoCMSClient.request<any>(GET_PROFILE_BANNER);
   console.log("🚀 ~ getProfileBanner ~ data:", data)
-  return data.profilebanner;
+  const banner = data.profilebanner;
+
+  return {
+    headline: banner.headline || '',
+    resumeLink: { url: banner.resumelink.url || ''},
+    linkedinLink: banner.linkedinlink || '',
+    profileSummary: banner.profilesummary || '',
+  };
 }

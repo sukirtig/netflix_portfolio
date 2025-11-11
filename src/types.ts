@@ -1,7 +1,6 @@
 // types.ts
 
 export interface ProfileBanner {
-  backgroundImage: { url: string };
   headline: string;
   resumeLink: {
     url: string;
@@ -18,18 +17,18 @@ export interface WorkPermit {
 }
 
 export interface TimelineItem {
+  seq: number;
   timelineType: 'work' | 'education';
   name: string;
   title: string;
-  techStack: string;
-  summaryPoints: string[];
+  summaryPoints: string;
   dateRange: string;
 }
 
 export interface Project {
+  seq: number;
   title: string;
   description: string;
-  techUsed: string;
   image: { url: string };
 }
 
@@ -42,7 +41,6 @@ export interface Certification {
 }
 
 export interface ContactMe {
-  profilePicture: { url: string };
   name: string;
   title: string;
   summary: string;

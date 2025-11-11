@@ -2,35 +2,38 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import './ContinueWatching.css';
 
-type ProfileType = 'recruiter' | 'developer' | 'stalker' | 'adventure';
+type ProfileType = 'Recruiter' | 'Developer' | 'Stalker' | 'Adventurer';
 
 interface ContinueWatchingProps {
   profile: ProfileType;
 }
 
 const continueWatchingConfig = {
-  recruiter: [
+  Recruiter: [
     { title: "Music", imgSrc: "https://picsum.photos/id/1025/300/200", link: "/music" },
     { title: "Reading", imgSrc: "https://picsum.photos/id/1026/300/200", link: "/reading" },
-    { title: "Blogs", imgSrc: "https://picsum.photos/id/1027/300/200", link: "/blogs" },
-    { title: "Contact Me", imgSrc: "https://picsum.photos/id/1029/300/200", link: "/contact-me" }
+    { title: "Blogs", imgSrc: "https://picsum.photos/id/1027/300/200", link: "/blogs" }
   ],
-  developer: [
+  Developer: [
     { title: "Music", imgSrc: "https://picsum.photos/id/1025/300/200", link: "/music" },
     { title: "Reading", imgSrc: "https://picsum.photos/id/1026/300/200", link: "/reading" },
     { title: "Blogs", imgSrc: "https://picsum.photos/id/1027/300/200", link: "/blogs" },
+    { title: "Skills", imgSrc: "https://picsum.photos/seed/skills/250/200", link: "/skills" },
+    { title: "Experience", imgSrc: "https://picsum.photos/seed/workexperience/250/200", link: "/work-experience" },
+    { title: "Projects", imgSrc: "https://picsum.photos/seed/projects/250/200", link: "/projects" },
     { title: "Certifications", imgSrc: "https://picsum.photos/id/1028/300/200", link: "/certifications" },
+    { title: "Recommendations", imgSrc: "https://picsum.photos/seed/recommendations/250/200", link: "/recommendations" },
+    { title: "Work Permit", imgSrc: "https://picsum.photos/seed/workpermit/250/200", link: "/work-permit" },
     { title: "Contact Me", imgSrc: "https://picsum.photos/id/1029/300/200", link: "/contact-me" }
   ],
-  stalker: [
-    { title: "Reading", imgSrc: "https://picsum.photos/id/1026/300/200", link: "/reading" },
-    { title: "Blogs", imgSrc: "https://picsum.photos/id/1027/300/200", link: "/blogs" },
+  Stalker: [
+    { title: "Experience", imgSrc: "https://picsum.photos/seed/workexperience/250/200", link: "/work-experience" },
+    { title: "Projects", imgSrc: "https://picsum.photos/seed/projects/250/200", link: "/projects" },
     { title: "Contact Me", imgSrc: "https://picsum.photos/id/1029/300/200", link: "/contact-me" }
   ],
-  adventure: [
-    { title: "Music", imgSrc: "https://picsum.photos/id/1025/300/200", link: "/music" },
-    { title: "Reading", imgSrc: "https://picsum.photos/id/1026/300/200", link: "/reading" },
-    { title: "Certifications", imgSrc: "https://picsum.photos/id/1028/300/200", link: "/certifications" },
+  Adventurer: [
+    { title: "Experience", imgSrc: "https://picsum.photos/seed/workexperience/250/200", link: "/work-experience" },
+    { title: "Projects", imgSrc: "https://picsum.photos/seed/projects/250/200", link: "/projects" },
     { title: "Contact Me", imgSrc: "https://picsum.photos/id/1029/300/200", link: "/contact-me" }
   ]
 };

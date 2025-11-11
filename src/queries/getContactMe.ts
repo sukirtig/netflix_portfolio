@@ -3,23 +3,32 @@ import datoCMSClient from './datoCMSClient';
 import { ContactMe } from '../types';
 
 const GET_CONTACT_ME = `
-  query {
-    contactMe {
-      profilePicture {
-        url
-      }
+  {
+    contactme {
       name
       title
       summary
-      companyUniversity
-      linkedinLink
+      companyuniversity
+      linkedinlink
       email
-      phoneNumber
+      phonenumber
     }
   }
 `;
 
 export async function getContactMe(): Promise<ContactMe> {
-  const data = await datoCMSClient.request<{ contactMe: ContactMe }>(GET_CONTACT_ME);
-  return data.contactMe;
+  const data = await datoCMSClient.request<any>(GET_CONTACT_ME);
+  console.log("🚀 ~ getContactMe ~ data:", data)
+  const contact = data.contactme;
+
+  // ✅ Map lowercased API fields to camelCase TypeScript fields
+  return {
+    name: contact.name || '',
+    title: contact.title || '',
+    summary: contact.summary || '',
+    companyUniversity: contact.companyuniversity || '',
+    linkedinLink: contact.linkedinlink || '',
+    email: contact.email || '',
+    phoneNumber: contact.phonenumber?.toString() || '',
+  };
 }
